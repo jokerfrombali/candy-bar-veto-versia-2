@@ -127,7 +127,7 @@ def rewriter(v):
         text = SRCSET.sub(lambda m: m.group(1) + m.group(2) + ", ".join(pre(x.strip()) for x in m.group(3).split(",")) + m.group(2), text)
         text = CSSURL.sub(lambda m: f"url({m.group(1)}{pre(m.group(2))}{m.group(1)})", text)
         # конфигурация фронтенда: статический режим и базовые пути
-        text = text.replace('"static":false', f'"static":true,"vbase":"{vb}/","root":"{BASE}/"')
+        text = re.sub(r'"static":(?:false|"")', f'"static":true,"vbase":"{vb}/","root":"{BASE}/"', text)
         return text
     return rw
 
