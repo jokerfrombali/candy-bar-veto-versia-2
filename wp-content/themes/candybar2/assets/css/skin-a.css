@@ -1,0 +1,37 @@
+/* Вариант A «Маркет» — интернет-магазин: плотная сетка, мегаменю, быстрая покупка (Cake&Cake, ВкусВилл) */
+:root{--font:'Manrope',system-ui,sans-serif;--font-head:'Manrope',system-ui,sans-serif;--primary:#e2457a;--primary-soft:#fdebf1;--soft:#f4f4f6;--radius:18px;--radius-sm:12px;--btn-radius:12px;--hdr-h:76px}
+.hdr-in{gap:14px}
+.catbtn{min-height:46px}
+.catbtn[aria-expanded=true]{filter:brightness(.92)}
+.hdr .search{max-width:640px}
+.hphone{display:none;flex-direction:column;line-height:1.2;white-space:nowrap}
+.hphone a{font-weight:800;font-size:16px}
+.hphone .link{font-size:12px;text-align:left}
+@media (min-width:1200px){.hphone{display:flex}}
+.hdr .hfav{display:none}
+@media (min-width:1024px){.hdr .hfav{display:inline-flex}}
+@media (max-width:1023px){.catbtn span{display:none}.catbtn{padding:0 12px}.hdr .logo img{height:30px}.hdr .search input[type=search]{height:42px}}
+@media (max-width:640px){.catbtn{display:none}.hdr-in{flex-wrap:wrap;gap:8px 12px;padding:8px 0}.hdr .search{order:5;flex-basis:100%}.hcart{margin-left:auto}}
+.catnav{border-top:1px solid var(--line);display:none}
+@media (min-width:1024px){.catnav{display:block}}
+.catnav-in{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.catnav a{padding:11px 12px;font-weight:600;font-size:14px;white-space:nowrap;color:var(--text)}
+.catnav a:hover{color:var(--primary)}
+.hero-a{display:grid;gap:12px;margin-top:16px}
+@media (min-width:1024px){.hero-a{grid-template-columns:2.2fr 1fr;gap:16px}}
+.hero-slider{position:relative;border-radius:var(--radius);overflow:hidden;background:var(--soft);aspect-ratio:16/7}
+@media (max-width:639px){.hero-slider{aspect-ratio:1}}
+.hero-slide{position:absolute;inset:0;opacity:0;transition:opacity .6s}
+.hero-slide.on{opacity:1;z-index:1}
+.hero-slide img{width:100%;height:100%;object-fit:cover}
+.hero-dots{position:absolute;z-index:2;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+.hero-dots button{width:8px;height:8px;border-radius:4px;background:rgba(255,255,255,.6);transition:width .3s}
+.hero-dots button.on{width:24px;background:#fff}
+.hero-side{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (min-width:1024px){.hero-side{grid-template-columns:1fr;gap:16px}}
+.promo{position:relative;border-radius:var(--radius);overflow:hidden;background:var(--soft);min-height:140px}
+.promo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.promo span{position:absolute;left:12px;bottom:12px;right:12px;display:inline-flex;align-items:center;justify-content:space-between;gap:6px;background:rgba(255,255,255,.95);padding:10px 14px;border-radius:12px;font-weight:700;font-size:14px;color:var(--text)}
+.promo .i{width:18px;height:18px;color:var(--primary)}
+.tiles-a .tile{border:0;background:var(--soft)}
+.tiles-a .tile-img{background:#fff}
