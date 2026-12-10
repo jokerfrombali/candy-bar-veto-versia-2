@@ -1,0 +1,29 @@
+# CandyBar v2 — второй WordPress на той же базе (порт 8091), тема candybar2 с вариантами дизайна.
+# Требует запущенного v1-стека (сеть candybar_default, база db, том candybar_wp с ядром и WooCommerce).
+services:
+  wordpress2:
+    image: wordpress:php8.3-apache
+    restart: unless-stopped
+    ports: ["8091:80"]
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: candybar
+      WORDPRESS_DB_PASSWORD: candybar
+      WORDPRESS_DB_NAME: candybar
+      WORDPRESS_CONFIG_EXTRA: |
+        define('WP_MEMORY_LIMIT','512M');
+        define('FS_METHOD','direct');
+        define('WP_HOME','http://localhost:8091');
+        define('WP_SITEURL','http://localhost:8091');
+        define('CB_V2', true);
+    volumes:
+      - candybar_wp:/var/www/html
+      - ./theme:/var/www/html/wp-content/themes/candybar2
+      - ./mu/cb2.php:/var/www/html/wp-content/mu-plugins/cb2.php:ro
+      - ../wp-content/uploads:/var/www/html/wp-content/uploads
+      - ../static/upload:/var/www/html/upload:ro
+    networks: [candybar_default]
+volumes:
+  candybar_wp: { external: true }
+networks:
+  candybar_default: { external: true }

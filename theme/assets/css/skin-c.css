@@ -1,0 +1,51 @@
+/* Вариант C «Праздник» — кенди-бар под ключ: поводы, калькулятор гостей, заявка (Конфеттериа, Cake&Cake) */
+:root{--bg:#fff7f2;--surface:#fff;--soft:#fff0e8;--text:#2a1f3d;--muted:#7a6f86;--line:#f1e1d8;--primary:#ff5a5f;--primary-ink:#fff;--primary-soft:#ffe4e2;--accent:#20b8a6;--font:'Nunito',system-ui,sans-serif;--font-head:'Nunito',system-ui,sans-serif;--head-weight:900;--radius:24px;--radius-sm:16px;--btn-radius:999px;--shadow:0 12px 34px rgba(255,90,95,.14);--hdr-h:76px;--ftr-bg:#2a1f3d}
+.hdr{background:rgba(255,247,242,.92);backdrop-filter:blur(10px)}
+.hdr-in{gap:10px}
+.pills{display:none;gap:6px;margin-left:12px;flex:1;overflow-x:auto;scrollbar-width:none}
+@media (min-width:1200px){.pills{display:flex}}
+.pills a{padding:9px 14px;border-radius:999px;background:var(--surface);font-weight:800;font-size:14px;white-space:nowrap;border:1.5px solid var(--line)}
+.pills a:hover{border-color:var(--primary)}
+.hdr .hbtn:first-of-type{margin-left:auto}
+.hphone-ico .hbtn-label{display:none}
+@media (min-width:1400px){.hphone-ico{flex-direction:row;gap:6px;font-weight:800;font-size:14px}.hphone-ico .hbtn-label{display:block}}
+.hcta{display:none}
+@media (min-width:768px){.hcta{display:inline-flex}}
+.hmenu{display:inline-flex}
+@media (min-width:1200px){.hmenu{display:none}}
+.hdr .hbtn-label[data-cart-total]{display:none}
+.hero-c{background:radial-gradient(circle at 85% 20%,#ffd6c9 0,transparent 40%),radial-gradient(circle at 10% 90%,#d5f5ef 0,transparent 40%);padding:32px 0 40px}
+.hero-c-in{display:grid;gap:32px;align-items:center}
+@media (min-width:1024px){.hero-c-in{grid-template-columns:1fr 1fr;gap:48px}}
+.tag{display:inline-block;background:var(--surface);padding:8px 14px;border-radius:999px;font-weight:800;font-size:14px;box-shadow:var(--shadow);margin-bottom:16px}
+.hero-c .display{font-size:clamp(36px,5vw,64px);line-height:1.02;margin-bottom:14px}
+.hero-c .lead{font-size:18px;color:var(--muted);max-width:540px}
+.calc-hero{background:var(--surface);box-shadow:var(--shadow);max-width:520px;padding:20px}
+.hero-c-collage{position:relative;display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:1fr 1fr;gap:12px;aspect-ratio:1.05}
+.hero-c-collage img{width:100%;height:100%;object-fit:cover;border-radius:var(--radius)}
+.hero-c-collage img:first-child{grid-row:span 2}
+.sticker{position:absolute;left:-10px;bottom:24px;background:var(--surface);padding:12px 16px;border-radius:18px;box-shadow:var(--shadow);display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700}
+.sticker b{font-size:18px}
+.occ{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (min-width:1024px){.occ{grid-template-columns:repeat(6,1fr);gap:16px}}
+.occ-item{position:relative;display:block;aspect-ratio:3/4;border-radius:var(--radius);overflow:hidden;background:var(--soft)}
+.occ-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.occ-item:hover img{transform:scale(1.06)}
+.occ-item span{position:absolute;left:10px;right:10px;bottom:10px;background:var(--surface);border-radius:16px;padding:10px 12px;font-weight:900;font-size:15px;display:flex;align-items:center;gap:8px;color:var(--text)}
+.occ-item i{font-style:normal;font-size:20px}
+.steps-c .steps-list li{background:var(--surface);box-shadow:var(--shadow)}
+.steps-c .steps-list li:nth-child(2) .steps-n{background:#ffb703}
+.steps-c .steps-list li:nth-child(3) .steps-n{background:var(--accent)}
+.steps-c .steps-list li:nth-child(4) .steps-n{background:#8b5cf6}
+.steps-c h2{text-align:center}
+.pc{border:0;box-shadow:0 4px 18px rgba(42,31,61,.06)}
+.pc-name{font-weight:800}
+.tile{border:0;box-shadow:0 4px 18px rgba(42,31,61,.06)}
+.trust-c .trust-item{background:var(--surface);box-shadow:0 4px 18px rgba(42,31,61,.06)}
+.ftr{color:#e9e3f0}
+.ftr .muted,.ftr-brand p,.ftr-col a,.ftr-bottom,.vswitch{color:#b6abc4}
+.ftr-bottom{border-color:rgba(255,255,255,.12)}
+.vswitch a{background:transparent;color:#fff;border-color:rgba(255,255,255,.25)}
+.vswitch a.on{background:var(--primary);border-color:var(--primary)}
+.pd-buy{box-shadow:var(--shadow);border:0}
+.guests{background:var(--soft);border:0;border-radius:var(--radius-sm);padding:12px 14px}
